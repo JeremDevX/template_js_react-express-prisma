@@ -13,7 +13,7 @@ export default function App() {
     const res = await axios.get(`${API_URL}/api/users`);
     setUsers(res.data);
   };
-
+  //Test for CI
   const addUser = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!name || !email) return;
