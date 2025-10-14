@@ -1,9 +1,13 @@
-FROM node:22-alpine3.21
+FROM node:20-alpine
 WORKDIR /app
+
 COPY package*.json ./
 RUN npm ci
+
 COPY . .
-RUN npx prisma db push --accept-data-loss
-# RUN npx prisma generate
+# OK au build (ne nécessite pas la DB)
+RUN npx prisma generate
+
 EXPOSE 4000
-CMD ["node", "index.js"]
+# Migration à l’exécution (DB dispo via compose)
+CMD ["sh","-c","npx prisma migrate deploy && node index.js"]
