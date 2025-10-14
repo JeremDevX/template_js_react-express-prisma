@@ -11,7 +11,7 @@ services:
     ports: ["5432:5432"]
 
   backend:
-    build: ./back
+    image: jeremdev74/back:latest
     environment:
       DATABASE_URL: prisma+postgres://accelerate.prisma-data.net/?api_key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqd3RfaWQiOjEsInNlY3VyZV9rZXkiOiJza19hZ1VhaFlFV0IxLUJybXZQZDZHcG8iLCJhcGlfa2V5IjoiMDFLN0dZUFJBM0dFTkEzNDVBNEs4NzVXNDciLCJ0ZW5hbnRfaWQiOiJmNzQwYmE0YWExOGViMWYxN2E4ZTA2ODMyYjIzMDA2NjUxNDQ3NzQ4MWZhZjg0MmYyODY3YTYyODdjYjFiZjY0IiwiaW50ZXJuYWxfc2VjcmV0IjoiZWE5YThmODAtMzcxYS00NWNiLTgzZWUtNTJlOWQ5OGFlYmE1In0.sC1qwnGlnxEC5P4Na-yCitZfce0pPWTgfR42KMgrmhU
       PORT: 4000
@@ -19,7 +19,7 @@ services:
     ports: ["4000:4000"]
 
   frontend:
-    build: ./front
+    image: jeremdev74/front:latest
     environment:
       VITE_API_URL: http://backend:4000
     depends_on: [backend]
