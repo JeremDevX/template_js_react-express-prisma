@@ -3,6 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-RUN npx prisma generate
+RUN npx prisma db push --accept-data-loss
+# RUN npx prisma generate
 EXPOSE 4000
 CMD ["node", "index.js"]
